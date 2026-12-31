@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e293b" />
+    <title>最小構成PWA</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <main>
+      <h1>最小構成PWA</h1>
+      <p>オフラインでも表示できるサンプルです。</p>
+      <p id="status">通信状態を確認中...</p>
+    </main>
+
+    <script>
+      const statusEl = document.getElementById("status");
+      const updateStatus = () => {
+        statusEl.textContent = navigator.onLine
+          ? "状態: オンライン"
+          : "状態: オフライン";
+      };
+      window.addEventListener("online", updateStatus);
+      window.addEventListener("offline", updateStatus);
+      updateStatus();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.error("Service Worker 登録失敗:", err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
